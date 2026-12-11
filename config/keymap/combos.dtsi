@@ -1,0 +1,37 @@
+#define COMBO(NAME, LAYER, POSITIONS, BINDING, TIMEOUT) \
+    NAME { \
+        layers = <LAYER>; \
+        key-positions = <POSITIONS>; \
+        bindings = <BINDING>; \
+        timeout-ms = <TIMEOUT>; \
+    };
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        esc_mouse {
+            layers = <L_BASE>;
+            key-positions = <LEFT_THUMBS>;
+            bindings = <&thumb_lt L_MOUSE ESC>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <150>;
+        };
+
+        studio_unlock {
+            layers = <L_BASE>;
+            key-positions = <0 9>;
+            bindings = <&studio_unlock>;
+            timeout-ms = <200>;
+        };
+
+        COMBO(button_btn3_left, L_BUTTON, LEFT_THUMBS, &mkp MB3, 50)
+        COMBO(button_btn3_right, L_BUTTON, RIGHT_THUMBS, &mkp MB3, 50)
+        COMBO(nav_del, L_NAV, RIGHT_THUMBS, &kp DEL, 50)
+        COMBO(mouse_btn3, L_MOUSE, RIGHT_THUMBS, &mkp MB3, 50)
+        COMBO(media_mute, L_MEDIA, RIGHT_THUMBS, &kp C_MUTE, 50)
+        COMBO(num_dot, L_NUM, LEFT_THUMBS, &kp DOT, 50)
+        COMBO(sym_lpar, L_SYM, LEFT_THUMBS, &kp LPAR, 50)
+        COMBO(fun_menu, L_FUN, LEFT_THUMBS, &kp K_APP, 50)
+    };
+};

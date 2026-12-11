@@ -46,8 +46,8 @@ tasks:
     cmds:
       - mkdir -p build docs
       - python scripts/build.py sync
-      - keymap parse -z .workspace/config/duality_wave.keymap -o build/keymap.yaml
-      - keymap draw build/keymap.yaml -d boards/shields/duality_wave/duality_wave-layouts.dtsi -o docs/keymap.svg
+      - keymap -c draw/config.yaml parse -z .workspace/config/duality_wave.keymap -o build/keymap.yaml
+      - keymap -c draw/config.yaml draw build/keymap.yaml -d boards/shields/duality_wave/duality_wave-layouts.dtsi -o docs/keymap.svg
 
   clean:
     desc: Remove the firmware builds.

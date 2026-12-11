@@ -1,15 +1,14 @@
-#include "../miryoku_zmk/miryoku/mapping/34/ferris.h"
-#include "../miryoku_zmk/miryoku/miryoku.dtsi"
+#include <behaviors.dtsi>
+#include <behaviors/mouse_keys.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 
-/ {
-    combos {
-        compatible = "zmk,combos";
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1250
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 100
+#include <dt-bindings/zmk/pointing.h>
 
-        studio_unlock {
-            layers = <U_BASE>;
-            key-positions = <0 9>;
-            bindings = <&studio_unlock>;
-            timeout-ms = <200>;
-        };
-    };
-};
+#include "keymap/positions.h"
+#include "keymap/behaviors.dtsi"
+#include "keymap/layers.dtsi"
+#include "keymap/combos.dtsi"

@@ -119,7 +119,11 @@ def render(keys: list[Key], columns: int, rows: int, source: str) -> str:
     matrix_keys = [k for k in keys if k.row < rows - 1]
     thumb_keys = [k for k in keys if k.row == rows - 1]
     groups = [matrix_keys[i:i + per_row] for i in range(0, len(matrix_keys), per_row)] + [thumb_keys]
-    map_lines = ["            " + " ".join(f"RC({k.row},{k.column})" for k in group) for group in groups]
+    cell_width = len("RC(0,0) ")
+    map_lines = [
+        " " * (12 + cell_width * ((per_row - len(group)) // 2)) + " ".join(f"RC({k.row},{k.column})" for k in group)
+        for group in groups
+    ]
     layout_lines = []
     for index, k in enumerate(keys):
         values = " ".join(f"{cell(v):>5}" for v in (width, height, k.x, k.y, k.rotation, k.rx, k.ry))

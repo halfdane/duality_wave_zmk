@@ -1,0 +1,107 @@
+#define XXX &none
+
+#define X_UNDO &kp LC(Z)
+#define X_REDO &kp LC(LS(Z))
+#define X_PASTE &kp LS(INS)
+#define X_COPY &kp LC(INS)
+#define X_CUT &kp LS(DEL)
+
+#define MODS_LEFT &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  XXX
+#define MODS_RIGHT XXX  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
+#define NONE_5 XXX  XXX  XXX  XXX  XXX
+#define NONE_THUMBS XXX  XXX
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base {
+            display-name = "Base";
+            bindings = <
+                &kp Q              &kp W              &kp F              &kp P               &kp B     &kp J  &kp L              &kp U              &kp Y             &kp SQT
+                &hml LGUI A        &hml LALT R        &hml LCTRL S       &hml LSHFT T        &kp G     &kp M  &hmr LSHFT N       &hmr LCTRL E       &hmr LALT I       &hmr LGUI O
+                &pinky_lt L_BUTTON Z  &hml RALT X     &kp C              &kp D               &kp V     &kp K  &kp H              &kp COMMA          &hmr RALT DOT     &pinky_lt L_BUTTON SLASH
+                                                   &thumb_lt L_NAV SPACE  &thumb_lt L_MEDIA TAB  &thumb_lt L_SYM RET  &thumb_lt L_NUM BSPC
+            >;
+        };
+
+        button {
+            display-name = "Button";
+            bindings = <
+                X_UNDO      X_CUT       X_COPY      X_PASTE     X_REDO      X_REDO  X_PASTE  X_COPY  X_CUT  X_UNDO
+                MODS_LEFT                                                   MODS_RIGHT
+                X_UNDO      X_CUT       X_COPY      X_PASTE     X_REDO      X_REDO  X_PASTE  X_COPY  X_CUT  X_UNDO
+                                        &mkp MB1    &mkp MB2                &mkp MB2  &mkp MB1
+            >;
+        };
+
+        nav {
+            display-name = "Nav";
+            bindings = <
+                &bootloader  XXX  XXX  XXX  XXX                       X_REDO  X_PASTE  X_COPY  X_CUT  X_UNDO
+                MODS_LEFT                                             &capsw  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
+                XXX  &kp RALT  XXX  XXX  XXX                          &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
+                                       NONE_THUMBS                    &kp RET  &kp BSPC
+            >;
+        };
+
+        mouse {
+            display-name = "Mouse";
+            bindings = <
+                NONE_5                                                X_REDO  X_PASTE  X_COPY  X_CUT  X_UNDO
+                MODS_LEFT                                             XXX  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
+                XXX  &kp RALT  XXX  XXX  XXX                          XXX  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT
+                                       NONE_THUMBS                    &mkp MB2  &mkp MB1
+            >;
+        };
+
+        media {
+            display-name = "Media";
+            bindings = <
+                NONE_5                                                XXX  XXX  XXX  XXX  &bt BT_CLR
+                MODS_LEFT                                             XXX  &kp C_PREV  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
+                XXX  &kp RALT  XXX  XXX  XXX                          &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3
+                                       NONE_THUMBS                    &kp C_STOP  &kp C_PP
+            >;
+        };
+
+        num {
+            display-name = "Num";
+            bindings = <
+                &kp LBKT  &kp N7  &kp N8  &kp N9  &kp RBKT            XXX  XXX  XXX  XXX  &bootloader
+                &kp SEMI  &kp N4  &kp N5  &kp N6  &kp EQUAL           MODS_RIGHT
+                &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp BSLH           XXX  XXX  XXX  &kp RALT  XXX
+                                       &kp N0  &kp MINUS              NONE_THUMBS
+            >;
+        };
+
+        sym {
+            display-name = "Sym";
+            bindings = <
+                &kp LBRC  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RBRC     NONE_5
+                &kp COLON  &kp DLLR  &kp PRCNT  &kp CARET  &kp PLUS   MODS_RIGHT
+                &kp TILDE  &kp EXCL  &kp AT  &kp HASH  &kp PIPE       XXX  XXX  XXX  &kp RALT  XXX
+                                       &kp RPAR  &kp UNDER            NONE_THUMBS
+            >;
+        };
+
+        fun {
+            display-name = "Fun";
+            bindings = <
+                &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN            NONE_5
+                &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK             MODS_RIGHT
+                &kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK      XXX  XXX  XXX  &kp RALT  XXX
+                                       &kp SPACE  &kp TAB             NONE_THUMBS
+            >;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        fun_layer {
+            if-layers = <L_SYM L_NUM>;
+            then-layer = <L_FUN>;
+        };
+    };
+};

@@ -2,7 +2,7 @@
 
 ZMK firmware for the [duality_wave](https://github.com/halfdane/duality_wave) split keyboard.
 Two Seeed XIAO nRF52840, 34 keys, a hand-wired col2row matrix with one diode per key.
-The keymap is [Miryoku](https://github.com/manna-harbour/miryoku_zmk) with Colemak-DH, in its 34 key variant.
+The keymap is Colemak-DH with home-row mods and layers, in the spirit of [Miryoku](https://github.com/manna-harbour/miryoku), written from scratch for 34 keys.
 
 ![Keymap](docs/keymap.svg)
 
@@ -27,14 +27,14 @@ Run `direnv allow` or `nix develop` first.
 
 | Task | What it does |
 | --- | --- |
-| `task setup` | Fetches ZMK, Zephyr and Miryoku into `.workspace`. Needs network. Run it once and after a change of `config/west.yml`. |
+| `task setup` | Fetches ZMK and Zephyr into `.workspace`. Needs network. Run it once and after a change of `config/west.yml`. |
 | `task gen` | Regenerates the physical layout and the matrix transform. |
 | `task check` | Fast checks: the generated layout is current, the unit tests pass. |
 | `task test` | `check`, then builds every firmware of `build.yaml`. |
 | `task build` | Builds into `build/*.uf2`. `task build -- duality_wave_left` builds one. |
 | `task bringup` | Builds the matrix test firmware. |
 | `task flash -- <name>` | Copies `build/<name>.uf2` to the XIAO bootloader drive. |
-| `task draw` | Draws the keymap into `docs/keymap.svg`. |
+| `task draw` | Draws the keymap into `docs/keymap.svg`. Labels and combo placement come from `draw/config.yaml`. |
 
 ## Bring-up: test the wiring
 
@@ -46,6 +46,7 @@ Do this before the bottom plates go on, while the diodes and wires are still rea
 4. Plug in the left half and press every key in an editor.
    The keys type plain QWERTY, in key position order: three rows of ten, then the four thumb keys.
    Holding the left outer thumb key (`thumb_middle`) opens a layer with Bluetooth profiles, the USB and Bluetooth output switch, `&bootloader` and `&sys_reset`.
+   Both halves have a `&bootloader` and a `&sys_reset` there. Press the right one while the right half is plugged in to check that ZMK resets the half where the key sits.
 5. Pair the left half with the host and check that the right half types, too.
 
 The bring-up firmware has USB logging on.
@@ -58,6 +59,44 @@ Read it with `tio /dev/ttyACM0`.
 3. Remove the keyboard from the host and pair it again.
 
 Repeat step 1 when the halves do not find each other, or when you swap a controller.
+
+## Keymap
+
+Key positions are numbered left half then right half, row by row (10 per row), then the thumbs 30 to 33.
+
+| Thumb | Position | Tap | Hold |
+| --- | --- | --- | --- |
+| left outer | 30 | Space | Nav |
+| left inner | 31 | Tab | Media |
+| right inner | 32 | Return | Sym |
+| right outer | 33 | Backspace | Num |
+
+The two left thumbs together are Esc on tap and Mouse on hold.
+Z and slash open the Button layer on hold.
+Sym and Num held together open Fun (a conditional layer).
+
+Home-row mods are GUI, Alt, Ctrl, Shift from the pinky to the index finger on both hands.
+X and dot hold AltGr.
+A home-row key becomes a modifier only when the next key is on the other hand or a thumb (`hold-trigger-key-positions`).
+Same-hand and rolling presses always type letters, so use the mod of the other hand for same-hand shortcuts.
+The numbers (280 ms term, 175 ms quick tap, 150 ms prior idle) are the starting point and need tuning on the real keyboard.
+
+Each layer has its third thumb function on a combo of the two thumbs of the active half:
+
+| Layer | Combo |
+| --- | --- |
+| Nav | Del |
+| Mouse, Button | Mouse button 3 |
+| Media | Mute |
+| Num | Dot |
+| Sym | Opening parenthesis |
+| Fun | Menu key |
+
+Layer locks and default layer switching do not exist.
+Each half has a `&bootloader` key: Nav, position 0 (left half), and Num, position 9 (right half).
+ZMK runs the reset on the half where the key was pressed.
+Undo and redo are Ctrl+Z and Ctrl+Shift+Z.
+Copy, paste and cut are Ctrl+Insert, Shift+Insert and Shift+Delete, which work in terminals, too.
 
 ## ZMK Studio
 
@@ -75,9 +114,9 @@ Do not save changes in Studio: once it has stored a keymap, later edits of the f
   It numbers the keys left to right, assigns the matrix cells and writes the physical layout.
   It stops when a thumb key moves to another column, because the wiring would no longer match.
   After a change of the layout, bump the commit in the script and run `task gen`.
-- `config/west.yml` pins ZMK (the `v0.3` branch, Zephyr 3.5, board `seeeduino_xiao_ble`) and Miryoku by commit.
-- `config/duality_wave.keymap` includes the 34 key mapping and the keymap of Miryoku from the west project.
-  Miryoku brings its thumb combos: the left thumb pair is Esc and the Media layer, the right thumb pair is Del and the Fun layer.
+- `config/west.yml` pins ZMK (the `v0.3` branch, Zephyr 3.5, board `seeeduino_xiao_ble`) by commit.
+- `config/duality_wave.keymap` includes the files in `config/keymap/`:
+  `positions.h` (key positions and layer numbers), `behaviors.dtsi`, `layers.dtsi` and `combos.dtsi`.
 - `scripts/build.py` runs the same `west build` as the GitHub Actions workflow of ZMK.
   `build.yaml` is the matrix for both.
 
@@ -92,5 +131,3 @@ Only use it with a battery of 200 mAh or more.
 ## Licence
 
 MIT, see `LICENSE`.
-Miryoku has no licence.
-Its files are therefore fetched from its repository at build time and not copied into this one.

@@ -1,0 +1,158 @@
+parse_config:
+  raw_binding_map:
+    "&bootloader": Boot
+    "&sys_reset": Reset
+    "&capsw": { t: Caps Word, s: Caps Lock }
+    "&studio_unlock": Studio
+
+    "&kp LC(Z)": Undo
+    "&kp LC(LS(Z))": Redo
+    "&kp LC(INS)": Copy
+    "&kp LS(INS)": Paste
+    "&kp LS(DEL)": Cut
+
+    "&bt BT_SEL 0": BT 1
+    "&bt BT_SEL 1": BT 2
+    "&bt BT_SEL 2": BT 3
+    "&bt BT_SEL 3": BT 4
+    "&bt BT_CLR": BT Clear
+    "&out OUT_TOG": USB / BT
+
+    "&mmv MOVE_UP": Mouse ↑
+    "&mmv MOVE_DOWN": Mouse ↓
+    "&mmv MOVE_LEFT": Mouse ←
+    "&mmv MOVE_RIGHT": Mouse →
+
+    "&msc SCRL_UP": Scroll ↑
+    "&msc SCRL_DOWN": Scroll ↓
+    "&msc SCRL_LEFT": Scroll ←
+    "&msc SCRL_RIGHT": Scroll →
+
+    "&mkp MB1": Left Click
+    "&mkp MB2": Right Click
+    "&mkp MB3": Middle Click
+
+  zmk_combos:
+    esc_mouse: { align: bottom, offset: 0.6 }
+    studio_unlock: { hidden: true }
+    button_btn3_left: { align: bottom, offset: 0.6 }
+    button_btn3_right: { align: bottom, offset: 0.6 }
+    nav_del: { align: bottom, offset: 0.6 }
+    mouse_btn3: { align: bottom, offset: 0.6 }
+    media_mute: { align: bottom, offset: 0.6 }
+    num_dot: { align: bottom, offset: 0.6 }
+    sym_lpar: { align: bottom, offset: 0.6 }
+    fun_menu: { align: bottom, offset: 0.6 }
+
+  zmk_keycode_map:
+    LALT: Alt
+    RALT: AltGr
+    LCTRL: Ctrl
+    LSHFT: Shift
+    LGUI: Gui
+
+    BSPC: Bspc
+    DEL: Del
+    ESC: Esc
+    RET: Enter
+    SPACE: Space
+    TAB: Tab
+
+    PG_UP: PgUp
+    PG_DN: PgDn
+    INS: Ins
+    HOME: Home
+    END: End
+
+    UP: ↑
+    DOWN: ↓
+    LEFT: ←
+    RIGHT: →
+
+    PSCRN: PrtSc
+    SLCK: ScrLk
+    PAUSE_BREAK: Pause
+    K_APP: Menu
+
+    C_MUTE: Mute
+    C_PP: Play
+    C_STOP: Stop
+    C_VOL_UP: Vol +
+    C_VOL_DN: Vol -
+    C_NEXT: Next
+    C_PREV: Prev
+
+    # keymap-drawer defaults, which an own map replaces
+    EXCLAMATION: '!'
+    EXCL: '!'
+    AT_SIGN: '@'
+    AT: '@'
+    HASH: '#'
+    POUND: '#'
+    DOLLAR: $
+    DLLR: $
+    PERCENT: '%'
+    PRCNT: '%'
+    CARET: ^
+    AMPERSAND: '&'
+    AMPS: '&'
+    ASTERISK: '*'
+    ASTRK: '*'
+    STAR: '*'
+    LEFT_PARENTHESIS: (
+    LPAR: (
+    RIGHT_PARENTHESIS: )
+    RPAR: )
+    EQUAL: '='
+    PLUS: +
+    MINUS: '-'
+    UNDERSCORE: _
+    UNDER: _
+    SLASH: /
+    FSLH: /
+    QUESTION: '?'
+    QMARK: '?'
+    BACKSLASH: \
+    BSLH: \
+    PIPE: '|'
+    NON_US_BACKSLASH: \
+    PIPE2: '|'
+    NON_US_BSLH: '|'
+    SEMICOLON: ;
+    SEMI: ;
+    COLON: ':'
+    SINGLE_QUOTE: ''''
+    SQT: ''''
+    APOSTROPHE: ''''
+    APOS: ''''
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
+    COMMA: ','
+    LESS_THAN: <
+    LT: <
+    PERIOD: .
+    DOT: .
+    GREATER_THAN: '>'
+    GT: '>'
+    LEFT_BRACKET: '['
+    LBKT: '['
+    LEFT_BRACE: '{'
+    LBRC: '{'
+    RIGHT_BRACKET: ']'
+    RBKT: ']'
+    RIGHT_BRACE: '}'
+    RBRC: '}'
+    GRAVE: '`'
+    TILDE: '~'
+    NON_US_HASH: '#'
+    NUHS: '#'
+    TILDE2: '~'
+
+draw_config:
+  append_colon_to_layer_header: false
+  footer_text: duality_wave_zmk
+  svg_extra_style: |
+    text.tap { font-weight: 500; }
+    text.hold { font-size: 11px; }
+    text.combo { font-size: 10px; }
+    text.combo.hold, text.combo.shifted { font-size: 8px; }
