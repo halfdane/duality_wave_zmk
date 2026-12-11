@@ -1,0 +1,10 @@
+---
+include:
+  - board: seeeduino_xiao_ble
+    shield: duality_wave_left
+    snippet: zmk-usb-logging
+    artifact-name: bringup_left
+  - board: seeeduino_xiao_ble
+    shield: duality_wave_right
+    snippet: zmk-usb-logging
+    artifact-name: bringup_right

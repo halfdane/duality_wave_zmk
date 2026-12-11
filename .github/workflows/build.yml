@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml pytest
+      - run: python scripts/gen_layout.py --check
+      - run: pytest -q tests
+
+  firmware:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3

@@ -1,0 +1,12 @@
+file_format: "1"
+id: duality_wave
+name: Duality Wave
+type: shield
+url: https://github.com/halfdane/duality_wave
+requires: [seeed_xiao]
+features:
+  - keys
+  - studio
+siblings:
+  - duality_wave_left
+  - duality_wave_right

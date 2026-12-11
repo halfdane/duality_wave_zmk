@@ -1,0 +1,55 @@
+version: "3"
+
+tasks:
+  setup:
+    desc: Fetch ZMK, Zephyr and Miryoku into .workspace (needs network, run once and after editing config/west.yml).
+    cmds:
+      - python scripts/build.py setup
+
+  gen:
+    desc: Regenerate the physical layout and the matrix transform from the ergogen points file of duality_wave.
+    summary: |
+      Reads the points file at the commit pinned in scripts/gen_layout.py and writes
+      boards/shields/duality_wave/duality_wave-layouts.dtsi. Add `-- --source path/to/wave.points.yaml` to use a local file.
+    cmds:
+      - python scripts/gen_layout.py {{.CLI_ARGS}}
+
+  check:
+    desc: Fast checks. The generated layout is current and the unit tests pass.
+    cmds:
+      - python scripts/gen_layout.py --check
+      - pytest -q tests
+
+  test:
+    desc: Run the fast checks, then build every firmware of build.yaml.
+    cmds:
+      - task: check
+      - python scripts/build.py build
+
+  build:
+    desc: Build firmware into build/*.uf2. Run `task build -- duality_wave_left` for one, without arguments for all.
+    cmds:
+      - python scripts/build.py build {{.CLI_ARGS}}
+
+  bringup:
+    desc: Build the matrix test firmware (plain QWERTY and a tools layer, USB logging on) into build/bringup_*.uf2.
+    cmds:
+      - python scripts/build.py bringup
+
+  flash:
+    desc: Copy build/<name>.uf2 to the XIAO bootloader drive. Double-tap reset first. Run `task flash -- duality_wave_left`.
+    cmds:
+      - python scripts/build.py flash {{.CLI_ARGS}}
+
+  draw:
+    desc: Draw the keymap into docs/keymap.svg.
+    cmds:
+      - mkdir -p build docs
+      - python scripts/build.py sync
+      - keymap parse -z .workspace/config/duality_wave.keymap -o build/keymap.yaml
+      - keymap draw build/keymap.yaml -d boards/shields/duality_wave/duality_wave-layouts.dtsi -o docs/keymap.svg
+
+  clean:
+    desc: Remove the firmware builds.
+    cmds:
+      - rm -rf build

@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build and flash the firmware the way the GitHub Actions workflow of ZMK does."""
+
+import argparse
+import glob
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE = ROOT / ".workspace"
+BUILD = ROOT / "build"
+EMPTY_CONFIG = WORKSPACE / "bringup_config"
+MATRICES = {"ci": ROOT / "build.yaml", "bringup": ROOT / "bringup.yaml"}
+UF2_VOLUMES = ("/run/media/*/XIAO*", "/media/*/XIAO*", "/Volumes/XIAO*")
+
+
+def run(command: list[str], cwd: Path = ROOT) -> None:
+    print("+", " ".join(command), flush=True)
+    subprocess.run(command, cwd=cwd, check=True)
+
+
+def entries(kind: str) -> dict[str, dict]:
+    include = yaml.safe_load(MATRICES[kind].read_text())["include"]
+    return {e.get("artifact-name") or f"{e['shield']}-{e['board']}-zmk": e for e in include}
+
+
+def all_entries() -> dict[str, tuple[str, dict]]:
+    return {name: (kind, entry) for kind in MATRICES for name, entry in entries(kind).items()}
+
+
+def sync_config() -> None:
+    target = WORKSPACE / "config"
+    shutil.rmtree(target, ignore_errors=True)
+    shutil.copytree(ROOT / "config", target)
+    EMPTY_CONFIG.mkdir(parents=True, exist_ok=True)
+
+
+def setup() -> None:
+    sync_config()
+    if not (WORKSPACE / ".west").exists():
+        run(["west", "init", "-l", str(WORKSPACE / "config")], WORKSPACE)
+    run(["west", "update", "--fetch-opt=--filter=tree:0"], WORKSPACE)
+    run(["west", "zephyr-export"], WORKSPACE)
+
+
+def build(name: str) -> Path:
+    kind, entry = all_entries()[name]
+    sync_config()
+    build_dir = BUILD / name
+    config = EMPTY_CONFIG if kind == "bringup" else WORKSPACE / "config"
+    command = ["west", "build", "-s", "zmk/app", "-d", str(build_dir), "-b", entry["board"]]
+    if entry.get("snippet"):
+        command += ["-S", entry["snippet"]]
+    command += ["--", f"-DZMK_CONFIG={config}", f"-DSHIELD={entry['shield']}", f"-DZMK_EXTRA_MODULES={ROOT}"]
+    command += entry.get("cmake-args", "").split()
+    run(command, WORKSPACE)
+    artifact = BUILD / f"{name}.uf2"
+    shutil.copy(build_dir / "zephyr" / "zmk.uf2", artifact)
+    print(f"-> {artifact}")
+    return artifact
+
+
+def flash(name: str) -> None:
+    artifact = BUILD / f"{name}.uf2"
+    if not artifact.exists():
+        sys.exit(f"{artifact} does not exist, run the build first")
+    volumes = [v for pattern in UF2_VOLUMES for v in glob.glob(pattern)]
+    if not volumes:
+        sys.exit("no XIAO bootloader volume found: double-tap the reset button and mount the drive")
+    shutil.copy(artifact, volumes[0])
+    print(f"copied {artifact.name} to {volumes[0]}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("setup")
+    sub.add_parser("sync", help="copy config/ into the workspace, as the build does")
+    build_parser = sub.add_parser("build")
+    build_parser.add_argument("names", nargs="*", help="artifact names, default: every entry of build.yaml")
+    sub.add_parser("bringup")
+    flash_parser = sub.add_parser("flash")
+    flash_parser.add_argument("name")
+    args = parser.parse_args()
+    if args.command == "setup":
+        setup()
+    elif args.command == "sync":
+        sync_config()
+    elif args.command == "build":
+        for name in args.names or entries("ci"):
+            build(name)
+    elif args.command == "bringup":
+        for name in entries("bringup"):
+            build(name)
+    else:
+        flash(args.name)
+
+
+if __name__ == "__main__":
+    main()

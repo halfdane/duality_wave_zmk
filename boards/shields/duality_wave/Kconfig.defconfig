@@ -1,0 +1,16 @@
+if SHIELD_DUALITY_WAVE_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Duality Wave"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_DUALITY_WAVE_LEFT || SHIELD_DUALITY_WAVE_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

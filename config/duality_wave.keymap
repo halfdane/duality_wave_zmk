@@ -1,0 +1,15 @@
+#include "../miryoku_zmk/miryoku/mapping/34/ferris.h"
+#include "../miryoku_zmk/miryoku/miryoku.dtsi"
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        studio_unlock {
+            layers = <U_BASE>;
+            key-positions = <0 9>;
+            bindings = <&studio_unlock>;
+            timeout-ms = <200>;
+        };
+    };
+};
