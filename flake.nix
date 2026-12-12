@@ -59,13 +59,13 @@
           };
           shellHook = ''
             echo "duality_wave_zmk dev shell"
-            echo "  task setup      fetch ZMK, Zephyr and Miryoku (once, needs network)"
+            echo "  task setup      fetch ZMK and Zephyr (once, needs network)"
             echo "  task gen        regenerate the physical layout and matrix transform"
             echo "  task check      fast checks (generated layout is current, unit tests)"
             echo "  task test       check, then build every firmware in build.yaml"
             echo "  task bringup    build the matrix test firmware"
             echo "  task flash -- <left|right|reset|bringup_left|bringup_right>"
-            echo "  task draw       draw the keymap into docs/keymap.svg"
+            echo "  task draw       draw the keymap into docs/keymap.svg and docs/overview.svg"
           '';
         };
 

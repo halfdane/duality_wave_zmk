@@ -4,7 +4,9 @@ ZMK firmware for the [duality_wave](https://github.com/halfdane/duality_wave) sp
 Two Seeed XIAO nRF52840, 34 keys, a hand-wired col2row matrix with one diode per key.
 The keymap is Colemak-DH with home-row mods and layers, in the spirit of [Miryoku](https://github.com/manna-harbour/miryoku), written from scratch for 34 keys.
 
-![Keymap](docs/keymap.svg)
+![Keymap overview](docs/overview.svg)
+
+[The same keymap, one picture per layer.](docs/keymap.svg)
 
 ## Hardware
 
@@ -34,7 +36,7 @@ Run `direnv allow` or `nix develop` first.
 | `task build` | Builds into `build/*.uf2`. `task build -- duality_wave_left` builds one. |
 | `task bringup` | Builds the matrix test firmware. |
 | `task flash -- <name>` | Copies `build/<name>.uf2` to the XIAO bootloader drive. |
-| `task draw` | Draws the keymap into `docs/keymap.svg`. Labels and combo placement come from `draw/config.yaml`. |
+| `task draw` | Draws the keymap into `docs/keymap.svg` (one picture per layer) and `docs/overview.svg` (all layers in one). Labels, colours and combo placement come from `draw/config.yaml`, the overview is merged by `scripts/draw_overview.py`. |
 
 ## Bring-up: test the wiring
 
@@ -61,6 +63,9 @@ Read it with `tio /dev/ttyACM0`.
 Repeat step 1 when the halves do not find each other, or when you swap a controller.
 
 ## Keymap
+
+In the overview picture the corners of each key show the other layers, named in its footer.
+The two bootloader keys and the home-row mods of the inactive half are left out of it.
 
 Key positions are numbered left half then right half, row by row (10 per row), then the thumbs 30 to 33.
 

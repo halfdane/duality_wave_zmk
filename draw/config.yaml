@@ -33,8 +33,8 @@ parse_config:
     "&mkp MB3": Middle Click
 
   zmk_combos:
+    studio_unlock: { align: top, offset: 1.5 }
     esc_mouse: { align: bottom, offset: 0.6 }
-    studio_unlock: { hidden: true }
     button_btn3_left: { align: bottom, offset: 0.6 }
     button_btn3_right: { align: bottom, offset: 0.6 }
     nav_del: { align: bottom, offset: 0.6 }
@@ -152,7 +152,38 @@ draw_config:
   append_colon_to_layer_header: false
   footer_text: duality_wave_zmk
   svg_extra_style: |
+    svg.keymap { fill: #4c4f69; background-color: #e6e9ef; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+    rect.key { fill: #eff1f5; }
+    rect.key, rect.combo { stroke: #bcc0cc; }
+    rect.combo, rect.combo-separate { fill: #ccd0da; }
+    rect.held, rect.combo.held { fill: #f2b8c1; }
+    rect.ghost, rect.combo.ghost { fill: #e6e9ef; stroke: #ccd0da; stroke-dasharray: 3, 4; stroke-width: 1; }
+    text.label, text.footer { fill: #4c4f69; stroke: #e6e9ef; }
     text.tap { font-weight: 500; }
-    text.hold { font-size: 11px; }
+    text.hold, text.shifted { fill: #6c6f85; }
+    text.hold { font-size: 10px; }
+    text.tl, text.tr, text.bl, text.br { font-size: 9px; }
     text.combo { font-size: 10px; }
     text.combo.hold, text.combo.shifted { font-size: 8px; }
+    text.trans { fill: #9ca0b0; }
+    path.combo { stroke: #7c7f93; stroke-width: 1.5; }
+    text.tl, use.tl { fill: #1e66f5; }
+    text.tr, use.tr { fill: #d9560b; }
+    text.bl, use.bl { fill: #40a02b; }
+    text.br, use.br { fill: #8839ef; }
+    @media (prefers-color-scheme: dark) {
+      svg.keymap { fill: #cdd6f4; background-color: #181825; }
+      rect.key { fill: #1e1e2e; }
+      rect.key, rect.combo { stroke: #45475a; }
+      rect.combo, rect.combo-separate { fill: #313244; }
+      rect.held, rect.combo.held { fill: #6c3b4c; }
+      rect.ghost, rect.combo.ghost { fill: #181825; stroke: #313244; }
+      text.label, text.footer { fill: #cdd6f4; stroke: #181825; }
+      text.hold, text.shifted { fill: #a6adc8; }
+      text.trans { fill: #6c7086; }
+      path.combo { stroke: #7f849c; }
+      text.tl, use.tl { fill: #89b4fa; }
+      text.tr, use.tr { fill: #fab387; }
+      text.bl, use.bl { fill: #a6e3a1; }
+      text.br, use.br { fill: #cba6f7; }
+    }
