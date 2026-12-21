@@ -45,6 +45,8 @@
           packages = [
             python
             toolchain
+            pkgs.usbutils
+            pkgs.tio
             pkgs.go-task
             pkgs.git
             pkgs.cmake
