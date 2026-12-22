@@ -34,6 +34,7 @@ parse_config:
 
   zmk_combos:
     studio_unlock: { align: top, offset: 1.5 }
+    capsword: { align: mid }
     esc_mouse: { align: bottom, offset: 0.6 }
     del_func: { align: bottom, offset: 0.6 }
     button_btn3_left: { align: bottom, offset: 0.6 }

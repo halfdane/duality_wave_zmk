@@ -26,6 +26,13 @@
             require-prior-idle-ms = <150>;
         };
 
+        capsword {
+            layers = <L_BASE>;
+            key-positions = <INNER_HOME_KEYS>;
+            bindings = <&capsw>;
+            timeout-ms = <COMBO_LETTER_WINDOW_MS>;
+        };
+
         studio_unlock {
             layers = <L_BASE>;
             key-positions = <0 9>;

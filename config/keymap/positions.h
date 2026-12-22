@@ -3,8 +3,10 @@
 #define LEFT_THUMBS 30 31
 #define RIGHT_THUMBS 32 33
 #define THUMBS 30 31 32 33
+#define INNER_HOME_KEYS 14 15
 
 #define COMBO_WINDOW_MS 75
+#define COMBO_LETTER_WINDOW_MS 35
 
 #define L_BASE 0
 #define L_BUTTON 1

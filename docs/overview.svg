@@ -496,11 +496,13 @@ text.combo.layers.lh.shifted, text.combo.layers.lh.right, text.combo.layers.lh.l
 <g transform="translate(210, 92)" class="key ghost keypos-13">
 <rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key ghost"/>
 </g>
-<g transform="translate(266, 105)" class="key ghost keypos-14">
-<rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key ghost"/>
+<g transform="translate(266, 105)" class="key keypos-14">
+<rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key"/>
+<text x="0" y="0" class="key tap">G</text>
 </g>
-<g transform="translate(447, 105)" class="key ghost keypos-15">
-<rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key ghost"/>
+<g transform="translate(447, 105)" class="key keypos-15">
+<rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key"/>
+<text x="0" y="0" class="key tap">M</text>
 </g>
 <g transform="translate(503, 92)" class="key ghost keypos-16">
 <rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key ghost"/>
@@ -557,6 +559,13 @@ text.combo.layers.lh.shifted, text.combo.layers.lh.right, text.combo.layers.lh.l
 <rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key ghost"/>
 </g>
 <g class="combo combopos-0">
+<path d="M357,48 h-84 a6.0,6.0 0 0 0 -6.0,6.0 v34" class="combo"/>
+<path d="M357,48 h84 a6.0,6.0 0 0 1 6.0,6.0 v34" class="combo"/>
+<rect rx="6" ry="6" x="331" y="26" width="52" height="44" class="combo"/>
+<text x="357" y="48" class="combo tap">CapsW</text>
+<text x="357" y="28" class="combo shifted">Base</text>
+</g>
+<g class="combo combopos-1">
 <path d="M357,-5 h-320 a6.0,6.0 0 0 0 -6.0,6.0 v80" class="combo"/>
 <path d="M357,-5 h320 a6.0,6.0 0 0 1 6.0,6.0 v80" class="combo"/>
 <rect rx="6" ry="6" x="331" y="-27" width="52" height="44" class="combo"/>

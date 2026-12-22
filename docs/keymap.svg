@@ -345,6 +345,15 @@ text.combo.layers.lh.shifted, text.combo.layers.lh.right, text.combo.layers.lh.l
 <text x="440" y="289" class="combo hold layer-activator">Func</text>
 </a></g>
 <g class="combo combopos-2">
+<path d="M357,105 l-72,0" class="combo"/>
+<path d="M357,105 l72,0" class="combo"/>
+<rect rx="6" ry="6" x="343" y="92" width="28" height="26" class="combo"/>
+<text x="357" y="105" class="combo tap">
+<tspan x="357" dy="-0.6em">Caps</tspan><tspan x="357" dy="1.2em">Word</tspan>
+</text>
+<text x="357" y="94" class="combo shifted"><tspan style="font-size: 78%">Caps Lock</tspan></text>
+</g>
+<g class="combo combopos-3">
 <path d="M357,-5 h-320 a6.0,6.0 0 0 0 -6.0,6.0 v80" class="combo"/>
 <path d="M357,-5 h320 a6.0,6.0 0 0 1 6.0,6.0 v80" class="combo"/>
 <rect rx="6" ry="6" x="343" y="-18" width="28" height="26" class="combo"/>
