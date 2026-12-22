@@ -2,7 +2,7 @@ version: "3"
 
 tasks:
   setup:
-    desc: Fetch ZMK, Zephyr and Miryoku into .workspace (needs network, run once and after editing config/west.yml).
+    desc: Fetch ZMK, and Zephyr into .workspace (needs network, run once and after editing config/west.yml).
     cmds:
       - python scripts/build.py setup
 
@@ -30,11 +30,6 @@ tasks:
     desc: Build firmware into build/*.uf2. Run `task build -- duality_wave_left` for one, without arguments for all.
     cmds:
       - python scripts/build.py build {{.CLI_ARGS}}
-
-  bringup:
-    desc: Build the matrix test firmware (plain QWERTY and a tools layer, USB logging on) into build/bringup_*.uf2.
-    cmds:
-      - python scripts/build.py bringup
 
   flash:
     desc: Copy build/<name>.uf2 to the XIAO bootloader drive. Double-tap reset first. Run `task flash -- duality_wave_left`.

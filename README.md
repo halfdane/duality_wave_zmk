@@ -34,25 +34,8 @@ Run `direnv allow` or `nix develop` first.
 | `task check` | Fast checks: the generated layout is current, the unit tests pass. |
 | `task test` | `check`, then builds every firmware of `build.yaml`. |
 | `task build` | Builds into `build/*.uf2`. `task build -- duality_wave_left` builds one. |
-| `task bringup` | Builds the matrix test firmware. |
 | `task flash -- <name>` | Copies `build/<name>.uf2` to the XIAO bootloader drive. |
 | `task draw` | Draws the keymap into `docs/keymap.svg` (one picture per layer) and `docs/overview.svg` (all layers in one). Labels, colours and combo placement come from `draw/config.yaml`, the overview is merged by `scripts/draw_overview.py`. |
-
-## Bring-up: test the wiring
-
-Do this before the bottom plates go on, while the diodes and wires are still reachable.
-
-1. Check every diode with a multimeter in diode mode.
-2. `task bringup` builds `build/bringup_left.uf2` and `build/bringup_right.uf2`.
-3. Double-tap the reset button of a XIAO and run `task flash -- bringup_left`. Do the same for the right half.
-4. Plug in the left half and press every key in an editor.
-   The keys type plain QWERTY, in key position order: three rows of ten, then the four thumb keys.
-   Holding the left outer thumb key (`thumb_middle`) opens a layer with Bluetooth profiles, the USB and Bluetooth output switch, `&bootloader` and `&sys_reset`.
-   Both halves have a `&bootloader` and a `&sys_reset` there. Press the right one while the right half is plugged in to check that ZMK resets the half where the key sits.
-5. Pair the left half with the host and check that the right half types, too.
-
-The bring-up firmware has USB logging on.
-Read it with `tio /dev/ttyACM0`.
 
 ## First flash of the real firmware
 
@@ -114,7 +97,6 @@ Do not save changes in Studio: once it has stored a keymap, later edits of the f
 
 - `boards/shields/duality_wave` is the shield: the kscan, the matrix transform and the physical layout.
   `duality_wave-layouts.dtsi` is generated.
-  `duality_wave.keymap` in this folder is the bring-up keymap. The file in `config/` takes its place for the real firmware.
 - `scripts/gen_layout.py` reads `ergogen/wave.points.yaml` of the duality_wave repository, at the commit pinned in the script.
   It numbers the keys left to right, assigns the matrix cells and writes the physical layout.
   It stops when a thumb key moves to another column, because the wiring would no longer match.

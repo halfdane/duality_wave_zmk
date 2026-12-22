@@ -13,8 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT / ".workspace"
 BUILD = ROOT / "build"
-EMPTY_CONFIG = WORKSPACE / "bringup_config"
-MATRICES = {"ci": ROOT / "build.yaml", "bringup": ROOT / "bringup.yaml"}
+MATRIX = ROOT / "build.yaml"
 UF2_VOLUMES = ("/run/media/*/XIAO*", "/media/*/XIAO*", "/Volumes/XIAO*")
 
 
@@ -23,20 +22,15 @@ def run(command: list[str], cwd: Path = ROOT) -> None:
     subprocess.run(command, cwd=cwd, check=True)
 
 
-def entries(kind: str) -> dict[str, dict]:
-    include = yaml.safe_load(MATRICES[kind].read_text())["include"]
+def entries() -> dict[str, dict]:
+    include = yaml.safe_load(MATRIX.read_text())["include"]
     return {e.get("artifact-name") or f"{e['shield']}-{e['board']}-zmk": e for e in include}
-
-
-def all_entries() -> dict[str, tuple[str, dict]]:
-    return {name: (kind, entry) for kind in MATRICES for name, entry in entries(kind).items()}
 
 
 def sync_config() -> None:
     target = WORKSPACE / "config"
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(ROOT / "config", target)
-    EMPTY_CONFIG.mkdir(parents=True, exist_ok=True)
 
 
 def setup() -> None:
@@ -48,10 +42,10 @@ def setup() -> None:
 
 
 def build(name: str) -> Path:
-    kind, entry = all_entries()[name]
+    entry = entries()[name]
     sync_config()
     build_dir = BUILD / name
-    config = EMPTY_CONFIG if kind == "bringup" else WORKSPACE / "config"
+    config = WORKSPACE / "config"
     command = ["west", "build", "-s", "zmk/app", "-d", str(build_dir), "-b", entry["board"]]
     if entry.get("snippet"):
         command += ["-S", entry["snippet"]]
@@ -82,7 +76,6 @@ def main() -> None:
     sub.add_parser("sync", help="copy config/ into the workspace, as the build does")
     build_parser = sub.add_parser("build")
     build_parser.add_argument("names", nargs="*", help="artifact names, default: every entry of build.yaml")
-    sub.add_parser("bringup")
     flash_parser = sub.add_parser("flash")
     flash_parser.add_argument("name")
     args = parser.parse_args()
@@ -91,10 +84,7 @@ def main() -> None:
     elif args.command == "sync":
         sync_config()
     elif args.command == "build":
-        for name in args.names or entries("ci"):
-            build(name)
-    elif args.command == "bringup":
-        for name in entries("bringup"):
+        for name in args.names or entries():
             build(name)
     else:
         flash(args.name)
