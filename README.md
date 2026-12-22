@@ -48,7 +48,11 @@ Repeat step 1 when the halves do not find each other, or when you swap a control
 ## Keymap
 
 In the overview picture the corners of each key show the other layers, named in its footer.
+Every layer has its own colour, used for its hold label, its corner legends, its slot in the box between the thumbs and its name in the footer.
+The box between the two thumbs of a pair shows what both thumbs together do on each layer that is active on that half, for example Func, Sym, Num and Button on the left half, whose layers the right thumbs hold.
+The thumbs are spread apart in the picture to make room for it.
 The two bootloader keys and the home-row mods of the inactive half are left out of it.
+Combos that are not on a thumb pair, for example the Studio unlock, are listed on the Combos board below it.
 
 Key positions are numbered left half then right half, row by row (10 per row), then the thumbs 30 to 33.
 
@@ -59,9 +63,9 @@ Key positions are numbered left half then right half, row by row (10 per row), t
 | right inner | 32 | Return | Sym |
 | right outer | 33 | Backspace | Num |
 
-The two left thumbs together are Esc on tap and Mouse on hold.
-Z and slash open the Button layer on hold.
-Sym and Num held together open Fun (a conditional layer).
+The two left thumbs together are Esc on tap and Mouse on hold, the two right thumbs together are Del on tap and Func on hold (combos, both thumbs pressed within 75 ms).
+Z and slash open the Button layer on hold (250 ms, and they still type the letter when released without another key).
+Sym and Num held together also open Func (a conditional layer), which works when the thumbs are pressed more than 75 ms apart.
 
 Home-row mods are GUI, Alt, Ctrl, Shift from the pinky to the index finger on both hands.
 X and dot hold AltGr.
@@ -78,13 +82,26 @@ Each layer has its third thumb function on a combo of the two thumbs of the acti
 | Media | Mute |
 | Num | Dot |
 | Sym | Opening parenthesis |
-| Fun | Menu key |
+| Func | Menu key |
 
 Layer locks and default layer switching do not exist.
 Each half has a `&bootloader` key: Nav, position 0 (left half), and Num, position 9 (right half).
 ZMK runs the reset on the half where the key was pressed.
 Undo and redo are Ctrl+Z and Ctrl+Shift+Z.
 Copy, paste and cut are Ctrl+Insert, Shift+Insert and Shift+Delete, which work in terminals, too.
+
+## Which half to flash
+
+The left half is the central: it runs the keymap, the hold-taps, the combos and the pointing behaviours.
+After a change to anything in `config/keymap/` or to `config/duality_wave_left.conf`, flash only the left half.
+Flash both halves after a change of the shield (pins, matrix, kscan), of `Kconfig.defconfig` or of `config/duality_wave.conf`.
+Flash the settings reset to both halves first when the halves stop finding each other.
+
+## Scrolling
+
+Scroll keys are on the Mouse layer, on the bottom row of the right hand.
+`ZMK_POINTING_DEFAULT_SCRL_VAL` in `config/duality_wave.keymap` is the scroll rate in notches per second, and the first notch comes about 1000 divided by that rate milliseconds after the press.
+A low value makes a short tap scroll nothing, a high one makes held scrolling too fast.
 
 ## ZMK Studio
 

@@ -14,7 +14,15 @@
             layers = <L_BASE>;
             key-positions = <LEFT_THUMBS>;
             bindings = <&thumb_lt L_MOUSE ESC>;
-            timeout-ms = <50>;
+            timeout-ms = <COMBO_WINDOW_MS>;
+            require-prior-idle-ms = <150>;
+        };
+
+        del_func {
+            layers = <L_BASE>;
+            key-positions = <RIGHT_THUMBS>;
+            bindings = <&thumb_lt L_FUNC DEL>;
+            timeout-ms = <COMBO_WINDOW_MS>;
             require-prior-idle-ms = <150>;
         };
 
@@ -25,13 +33,13 @@
             timeout-ms = <200>;
         };
 
-        COMBO(button_btn3_left, L_BUTTON, LEFT_THUMBS, &mkp MB3, 50)
-        COMBO(button_btn3_right, L_BUTTON, RIGHT_THUMBS, &mkp MB3, 50)
-        COMBO(nav_del, L_NAV, RIGHT_THUMBS, &kp DEL, 50)
-        COMBO(mouse_btn3, L_MOUSE, RIGHT_THUMBS, &mkp MB3, 50)
-        COMBO(media_mute, L_MEDIA, RIGHT_THUMBS, &kp C_MUTE, 50)
-        COMBO(num_dot, L_NUM, LEFT_THUMBS, &kp DOT, 50)
-        COMBO(sym_lpar, L_SYM, LEFT_THUMBS, &kp LPAR, 50)
-        COMBO(fun_menu, L_FUN, LEFT_THUMBS, &kp K_APP, 50)
+        COMBO(button_btn3_left, L_BUTTON, LEFT_THUMBS, &mkp MB3, COMBO_WINDOW_MS)
+        COMBO(button_btn3_right, L_BUTTON, RIGHT_THUMBS, &mkp MB3, COMBO_WINDOW_MS)
+        COMBO(nav_del, L_NAV, RIGHT_THUMBS, &kp DEL, COMBO_WINDOW_MS)
+        COMBO(mouse_btn3, L_MOUSE, RIGHT_THUMBS, &mkp MB3, COMBO_WINDOW_MS)
+        COMBO(media_mute, L_MEDIA, RIGHT_THUMBS, &kp C_MUTE, COMBO_WINDOW_MS)
+        COMBO(num_dot, L_NUM, LEFT_THUMBS, &kp DOT, COMBO_WINDOW_MS)
+        COMBO(sym_lpar, L_SYM, LEFT_THUMBS, &kp LPAR, COMBO_WINDOW_MS)
+        COMBO(func_menu, L_FUNC, LEFT_THUMBS, &kp K_APP, COMBO_WINDOW_MS)
     };
 };

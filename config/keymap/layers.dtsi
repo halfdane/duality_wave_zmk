@@ -85,8 +85,8 @@
             >;
         };
 
-        fun {
-            display-name = "Fun";
+        func {
+            display-name = "Func";
             bindings = <
                 &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN            NONE_5
                 &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK             MODS_RIGHT
@@ -99,9 +99,9 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
-        fun_layer {
+        func_layer {
             if-layers = <L_SYM L_NUM>;
-            then-layer = <L_FUN>;
+            then-layer = <L_FUNC>;
         };
     };
 };

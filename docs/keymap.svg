@@ -139,10 +139,14 @@ text.combo { font-size: 10px; }
 text.combo.hold, text.combo.shifted { font-size: 8px; }
 text.trans { fill: #9ca0b0; }
 path.combo { stroke: #7c7f93; stroke-width: 1.5; }
-text.tl, use.tl { fill: #1e66f5; }
-text.tr, use.tr { fill: #d9560b; }
-text.bl, use.bl { fill: #40a02b; }
-text.br, use.br { fill: #8839ef; }
+text.lh.tl, use.lh.tl, text.hold.func, text.combo.layers.lh.shifted, tspan.layer-func { fill: #1e66f5; }
+text.lh.tr, use.lh.tr, text.hold.sym, text.combo.layers.lh.right, tspan.layer-sym { fill: #d9560b; }
+text.lh.bl, use.lh.bl, text.hold.num, text.combo.layers.lh.left, tspan.layer-num { fill: #40a02b; }
+text.rh.tl, use.rh.tl, text.hold.media, text.combo.layers.rh.shifted, tspan.layer-media { fill: #179299; }
+text.rh.tr, use.rh.tr, text.hold.nav, text.combo.layers.rh.right, tspan.layer-nav { fill: #cc2f8e; }
+text.rh.bl, use.rh.bl, text.hold.mouse, text.combo.layers.rh.left, tspan.layer-mouse { fill: #a67c00; }
+text.lh.br, text.rh.br, use.lh.br, use.rh.br, text.hold.button, text.combo.layers.lh.hold, text.combo.layers.rh.hold, tspan.layer-button { fill: #8839ef; }
+text.combo.layers.lh.shifted, text.combo.layers.lh.right, text.combo.layers.lh.left, text.combo.layers.lh.hold, text.combo.layers.rh.shifted, text.combo.layers.rh.right, text.combo.layers.rh.left, text.combo.layers.rh.hold { font-size: 11px; font-weight: 500; }
 @media (prefers-color-scheme: dark) {
   svg.keymap { fill: #cdd6f4; background-color: #181825; }
   rect.key { fill: #1e1e2e; }
@@ -154,10 +158,13 @@ text.br, use.br { fill: #8839ef; }
   text.hold, text.shifted { fill: #a6adc8; }
   text.trans { fill: #6c7086; }
   path.combo { stroke: #7f849c; }
-  text.tl, use.tl { fill: #89b4fa; }
-  text.tr, use.tr { fill: #fab387; }
-  text.bl, use.bl { fill: #a6e3a1; }
-  text.br, use.br { fill: #cba6f7; }
+  text.lh.tl, use.lh.tl, text.hold.func, text.combo.layers.lh.shifted, tspan.layer-func { fill: #89b4fa; }
+  text.lh.tr, use.lh.tr, text.hold.sym, text.combo.layers.lh.right, tspan.layer-sym { fill: #fab387; }
+  text.lh.bl, use.lh.bl, text.hold.num, text.combo.layers.lh.left, tspan.layer-num { fill: #a6e3a1; }
+  text.rh.tl, use.rh.tl, text.hold.media, text.combo.layers.rh.shifted, tspan.layer-media { fill: #94e2d5; }
+  text.rh.tr, use.rh.tr, text.hold.nav, text.combo.layers.rh.right, tspan.layer-nav { fill: #f38ba8; }
+  text.rh.bl, use.rh.bl, text.hold.mouse, text.combo.layers.rh.left, tspan.layer-mouse { fill: #f9e2af; }
+  text.lh.br, text.rh.br, use.lh.br, use.rh.br, text.hold.button, text.combo.layers.lh.hold, text.combo.layers.rh.hold, tspan.layer-button { fill: #cba6f7; }
 }
 </style>
 <g transform="translate(30, 0)" class="layer-Base">
@@ -330,6 +337,14 @@ text.br, use.br { fill: #8839ef; }
 <text x="274" y="290" class="combo hold layer-activator">Mouse</text>
 </a></g>
 <g class="combo combopos-1">
+<path d="M440,278 h-22 a6.0,6.0 0 0 1 -6.0,-6.0 v-34" class="combo"/>
+<path d="M440,278 h22 a6.0,6.0 0 0 0 6.0,-6.0 v-42" class="combo"/>
+<rect rx="6" ry="6" x="426" y="265" width="28" height="26" class="combo"/>
+<text x="440" y="278" class="combo tap">Del</text>
+<a href="#Func">
+<text x="440" y="289" class="combo hold layer-activator">Func</text>
+</a></g>
+<g class="combo combopos-2">
 <path d="M357,-5 h-320 a6.0,6.0 0 0 0 -6.0,6.0 v80" class="combo"/>
 <path d="M357,-5 h320 a6.0,6.0 0 0 1 6.0,6.0 v80" class="combo"/>
 <rect rx="6" ry="6" x="343" y="-18" width="28" height="26" class="combo"/>
@@ -1211,8 +1226,8 @@ text.br, use.br { fill: #8839ef; }
 </g>
 </g>
 </g>
-<g transform="translate(30, 2451)" class="layer-Fun">
-<text x="0" y="28" class="label" id="Fun">Fun</text>
+<g transform="translate(30, 2451)" class="layer-Func">
+<text x="0" y="28" class="label" id="Func">Func</text>
 <g transform="translate(0, 56)">
 <g transform="translate(30, 98) rotate(-8.0)" class="key keypos-0">
 <rect rx="6" ry="6" x="-25" y="-23" width="50" height="47" class="key"/>

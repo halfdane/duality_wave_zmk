@@ -4,6 +4,8 @@
 #define RIGHT_THUMBS 32 33
 #define THUMBS 30 31 32 33
 
+#define COMBO_WINDOW_MS 75
+
 #define L_BASE 0
 #define L_BUTTON 1
 #define L_NAV 2
@@ -11,4 +13,4 @@
 #define L_MEDIA 4
 #define L_NUM 5
 #define L_SYM 6
-#define L_FUN 7
+#define L_FUNC 7

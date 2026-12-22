@@ -43,8 +43,8 @@ tasks:
       - python scripts/build.py sync
       - keymap -c draw/config.yaml parse -z .workspace/config/duality_wave.keymap -o build/keymap.yaml
       - keymap -c draw/config.yaml draw build/keymap.yaml -d boards/shields/duality_wave/duality_wave-layouts.dtsi -o docs/keymap.svg
-      - python scripts/draw_overview.py build/keymap.yaml -o build/overview.yaml
-      - keymap -c draw/config.yaml draw build/overview.yaml -d boards/shields/duality_wave/duality_wave-layouts.dtsi -o docs/overview.svg
+      - python scripts/draw_overview.py build/keymap.yaml -o build/overview.yaml --layout boards/shields/duality_wave/duality_wave-layouts.dtsi --layout-output build/overview-layouts.dtsi
+      - keymap -c draw/config.yaml draw build/overview.yaml -d build/overview-layouts.dtsi -o docs/overview.svg
 
   clean:
     desc: Remove the firmware builds.
