@@ -1,13 +1,12 @@
 ---
 include:
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: duality_wave_left
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: duality_wave_left
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: duality_wave_right
     artifact-name: duality_wave_right
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: duality_wave_settings_reset

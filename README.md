@@ -104,8 +104,8 @@ Flash the settings reset to both halves first when the halves stop finding each 
 ## Scrolling
 
 Scroll keys are on the Mouse layer, on the bottom row of the right hand.
-`ZMK_POINTING_DEFAULT_SCRL_VAL` in `config/duality_wave.keymap` is the scroll rate in notches per second, and the first notch comes about 1000 divided by that rate milliseconds after the press.
-A low value makes a short tap scroll nothing, a high one makes held scrolling too fast.
+Smooth scrolling is on (`CONFIG_ZMK_POINTING_SMOOTH_SCROLLING`), so the host scrolls in fine steps instead of whole notches.
+`ZMK_POINTING_DEFAULT_SCRL_VAL` in `config/duality_wave.keymap` is the scroll speed in 1/16 notch per second.
 
 ## ZMK Studio
 
@@ -122,7 +122,7 @@ Do not save changes in Studio: once it has stored a keymap, later edits of the f
   It numbers the keys left to right, assigns the matrix cells and writes the physical layout.
   It stops when a thumb key moves to another column, because the wiring would no longer match.
   After a change of the layout, bump the commit in the script and run `task gen`.
-- `config/west.yml` pins ZMK (the `v0.3` branch, Zephyr 3.5, board `seeeduino_xiao_ble`) by commit.
+- `config/west.yml` pins ZMK (`main`, Zephyr 4.1, board `xiao_ble//zmk`) by commit.
 - `config/duality_wave.keymap` includes the files in `config/keymap/`:
   `positions.h` (key positions and layer numbers), `behaviors.dtsi`, `layers.dtsi` and `combos.dtsi`.
 - `scripts/build.py` runs the same `west build` as the GitHub Actions workflow of ZMK.
