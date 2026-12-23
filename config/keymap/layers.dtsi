@@ -95,13 +95,4 @@
             >;
         };
     };
-
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-
-        func_layer {
-            if-layers = <L_SYM L_NUM>;
-            then-layer = <L_FUNC>;
-        };
-    };
 };

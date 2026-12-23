@@ -70,7 +70,6 @@ Key positions are numbered left half then right half, row by row (10 per row), t
 The two left thumbs together are Esc on tap and Mouse on hold, the two right thumbs together are Del on tap and Func on hold (combos, both thumbs pressed within 75 ms).
 The two inner home keys G and M together (positions 14 and 15, within 35 ms) are Caps word, and Shift with them gives a real Caps Lock.
 Z and slash open the Button layer on hold (250 ms, and they still type the letter when released without another key).
-Sym and Num held together also open Func (a conditional layer), which works when the thumbs are pressed more than 75 ms apart.
 
 Home-row mods are GUI, Alt, Ctrl, Shift from the pinky to the index finger on both hands.
 X and dot hold AltGr.
