@@ -51,8 +51,8 @@ def build(name: str) -> Path:
     build_dir = BUILD / name
     config = WORKSPACE / "config"
     command = ["west", "build", "-s", "zmk/app", "-d", str(build_dir), "-b", entry["board"]]
-    if entry.get("snippet"):
-        command += ["-S", entry["snippet"]]
+    for snippet in entry.get("snippet", "").split():
+        command += ["-S", snippet]
     command += ["--", f"-DZMK_CONFIG={config}", f"-DSHIELD={entry['shield']}", f"-DZMK_EXTRA_MODULES={ROOT}"]
     command += entry.get("cmake-args", "").split()
     run(command, WORKSPACE)

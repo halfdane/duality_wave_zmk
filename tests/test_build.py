@@ -100,3 +100,17 @@ def test_flash_accepts_a_volume_that_vanishes_after_the_copy(monkeypatch, tmp_pa
 
     monkeypatch.setattr(build.shutil, "copy", vanishing_copy)
     build.flash("fw")
+
+
+def test_every_snippet_gets_its_own_flag(monkeypatch, tmp_path):
+    commands = []
+    monkeypatch.setattr(build, "BUILD", tmp_path)
+    monkeypatch.setattr(build, "sync_config", lambda: None)
+    monkeypatch.setattr(build, "run", lambda command, cwd=build.ROOT: commands.append(command))
+    monkeypatch.setattr(build.shutil, "copy", lambda *_: None)
+    monkeypatch.setattr(
+        build, "entries", lambda: {"fw": {"board": "b", "shield": "s", "snippet": "one two"}}
+    )
+    build.build("fw")
+    command = commands[0]
+    assert [command[i + 1] for i, arg in enumerate(command) if arg == "-S"] == ["one", "two"]

@@ -2,10 +2,15 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: rafaelromao
+      url-base: https://github.com/rafaelromao
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
+    - name: zmk-layer-hud
+      remote: rafaelromao
+      revision: efae62ae44ad2f2c8bf79796f5c6e5f0de3ae102
   self:
     path: config
