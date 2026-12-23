@@ -1,7 +1,0 @@
-/ {
-    layer_signal {
-        compatible = "zmk,layer-signal";
-        heartbeat-ms = <2000>;
-        positions;
-    };
-};

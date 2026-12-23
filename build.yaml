@@ -2,7 +2,7 @@
 include:
   - board: xiao_ble//zmk
     shield: duality_wave_left
-    snippet: studio-rpc-usb-uart layer-hud-usb-uart
+    snippet: studio-rpc-usb-uart
     artifact-name: duality_wave_left
   - board: xiao_ble//zmk
     shield: duality_wave_right

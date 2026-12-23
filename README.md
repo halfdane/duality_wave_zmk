@@ -114,12 +114,6 @@ Press the two outer top row keys (positions 0 and 9) together on the base layer 
 `config/duality_wave.keymap` is the source of truth.
 Do not save changes in Studio: once it has stored a keymap, later edits of the file are ignored until you use Restore Stock Settings.
 
-## Layer HUD
-
-The left half sends the active layer and the pressed key positions to [zmk-layer-hud](https://github.com/rafaelromao/zmk-layer-hud), over USB (snippet `layer-hud-usb-uart`) and over BLE.
-The node is in `config/keymap/layer_signal.dtsi`, the module is pinned in `config/west.yml`.
-On the host run `zmk-layer-hud import github.com/halfdane/duality_wave_zmk`, then `zmk-layer-hud start`.
-
 ## How the firmware is put together
 
 - `boards/shields/duality_wave` is the shield: the kscan, the matrix transform and the physical layout.

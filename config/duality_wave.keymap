@@ -12,4 +12,3 @@
 #include "keymap/behaviors.dtsi"
 #include "keymap/layers.dtsi"
 #include "keymap/combos.dtsi"
-#include "keymap/layer_signal.dtsi"
