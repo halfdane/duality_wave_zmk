@@ -33,14 +33,18 @@ Run `direnv allow` or `nix develop` first.
 | `task gen` | Regenerates the physical layout and the matrix transform. |
 | `task check` | Fast checks: the generated layout is current, the unit tests pass. |
 | `task test` | `check`, then builds every firmware of `build.yaml`. |
-| `task build` | Builds into `build/*.uf2`. `task build -- duality_wave_left` builds one. |
-| `task flash -- <name>` | Copies `build/<name>.uf2` to the XIAO bootloader drive. |
+| `task build` | Runs `setup` when needed, then builds into `build/*.uf2`. `task build -- duality_wave_left` builds one. |
+| `task left`, `task right`, `task reset` | Flash the left half, the right half or the settings reset. Each runs `setup` and the build first when they are missing or out of date, then copies the `.uf2` to the XIAO. |
 | `task draw` | Draws the keymap into `docs/keymap.svg` (one picture per layer) and `docs/overview.svg` (all layers in one). Labels, colours and combo placement come from `draw/config.yaml`, the overview is merged by `scripts/draw_overview.py`. |
+
+When the XIAO is not in the bootloader, the flash tasks ask you to double-tap the reset button and wait up to 60 s.
+They mount the `XIAO-SENSE` drive themselves with `udisksctl`.
+Connect only the half you flash.
 
 ## First flash of the real firmware
 
-1. Flash `duality_wave_settings_reset.uf2` to both halves.
-2. Flash `duality_wave_left.uf2` to the left half and `duality_wave_right.uf2` to the right half.
+1. Run `task reset` with each half connected in turn.
+2. Run `task left` with the left half connected and `task right` with the right half connected.
 3. Remove the keyboard from the host and pair it again.
 
 Repeat step 1 when the halves do not find each other, or when you swap a controller.

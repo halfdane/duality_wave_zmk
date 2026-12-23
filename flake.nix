@@ -65,7 +65,9 @@
             echo "  task gen        regenerate the physical layout and matrix transform"
             echo "  task check      fast checks (generated layout is current, unit tests)"
             echo "  task test       check, then build every firmware in build.yaml"
-            echo "  task flash -- <duality_wave_left|duality_wave_right|duality_wave_settings_reset>"
+            echo "  task left       build if needed, then flash the left half"
+            echo "  task right      build if needed, then flash the right half"
+            echo "  task reset      build if needed, then flash the settings reset"
             echo "  task draw       draw the keymap into docs/keymap.svg and docs/overview.svg"
           '';
         };

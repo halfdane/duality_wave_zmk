@@ -3,6 +3,11 @@ version: "3"
 tasks:
   setup:
     desc: Fetch ZMK, and Zephyr into .workspace (needs network, run once and after editing config/west.yml).
+    sources:
+      - config/west.yml
+    generates:
+      - .workspace/.west/config
+      - .workspace/zmk/app/CMakeLists.txt
     cmds:
       - python scripts/build.py setup
 
@@ -28,13 +33,45 @@ tasks:
 
   build:
     desc: Build firmware into build/*.uf2. Run `task build -- duality_wave_left` for one, without arguments for all.
+    deps: [setup]
     cmds:
       - python scripts/build.py build {{.CLI_ARGS}}
 
-  flash:
-    desc: Copy build/<name>.uf2 to the XIAO bootloader drive. Double-tap reset first. Run `task flash -- duality_wave_left`.
+  _build:
+    internal: true
+    requires:
+      vars: [NAME]
+    deps: [setup]
+    sources:
+      - config/**/*
+      - boards/**/*
+      - build.yaml
+      - scripts/build.py
+    generates:
+      - build/{{.NAME}}.uf2
     cmds:
-      - python scripts/build.py flash {{.CLI_ARGS}}
+      - python scripts/build.py build {{.NAME}}
+
+  left:
+    desc: Flash the left half. Sets up and builds first when needed, then asks for the XIAO bootloader.
+    cmds:
+      - task: _build
+        vars: {NAME: duality_wave_left}
+      - python scripts/build.py flash duality_wave_left
+
+  right:
+    desc: Flash the right half. Sets up and builds first when needed, then asks for the XIAO bootloader.
+    cmds:
+      - task: _build
+        vars: {NAME: duality_wave_right}
+      - python scripts/build.py flash duality_wave_right
+
+  reset:
+    desc: Flash the settings reset to the connected half. Sets up and builds first when needed.
+    cmds:
+      - task: _build
+        vars: {NAME: duality_wave_settings_reset}
+      - python scripts/build.py flash duality_wave_settings_reset
 
   draw:
     desc: Draw the keymap by layer into docs/keymap.svg and as one overview into docs/overview.svg.
